@@ -1,0 +1,756 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Buhai Rus Bianca">
+    <meta name="description" content="Pensiunea Serenity oferă cazare confortabilă și servicii Wellness & Spa.">
+    <meta name="keywords" content="pensiune, cazare, wellness, spa, relaxare">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <title>Pensiunea Serenity</title>
+
+    <style>
+        body {
+            margin: 0;
+            background-color: #f7f5ef;
+            font-family: Arial, sans-serif;
+            color: #34483a;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        nav {
+            background-color: #244b38;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    color: #e6c58c;
+    font-size: 23px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.logo {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 8px 12px;
+            font-size: 15px;
+        }
+
+        nav a:first-child {
+            font-size: 23px;
+            font-weight: bold;
+            color: #e6c58c;
+        }
+
+        nav a:hover {
+            color: #e6c58c;
+        }
+
+        .carousel-img {
+            width: 100%;
+            height: 580px;
+            object-fit: cover;
+        }
+
+        .carousel-item {
+            position: relative;
+        }
+
+        .carousel-item::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, #00000090, transparent);
+            pointer-events: none;
+        }
+
+        .carousel-caption {
+            z-index: 2;
+            top: 50%;
+            bottom: auto;
+            transform: translateY(-50%);
+            text-align: left;
+            left: 10%;
+            right: 10%;
+        }
+
+        .carousel-caption h1 {
+            font-size: 48px;
+            font-weight: bold;
+        }
+
+        .carousel-caption p {
+            font-size: 18px;
+            max-width: 550px;
+        }
+
+        .buton {
+            display: inline-block;
+            background-color: #d7b477;
+            color: #263d2e;
+            padding: 12px 25px;
+            text-decoration: none;
+            margin-top: 12px;
+            border-radius: 4px;
+        }
+
+        .buton:hover {
+            background-color: #f0d7a7;
+            color: #263d2e;
+        }
+
+
+        .titlu {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .titlu h2 {
+            color: #244b38;
+            font-size: 36px;
+            font-family: Georgia, serif;
+        }
+
+        .titlu p {
+            color: #777;
+        }
+
+
+        #despre {
+            padding: 90px 0;
+        }
+
+        .poza-despre {
+            width: 100%;
+            height: 390px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .text-despre {
+            padding: 25px;
+        }
+
+        .text-despre h2 {
+            color: #244b38;
+            font-family: Georgia, serif;
+            font-size: 36px;
+            margin-bottom: 25px;
+        }
+
+        .text-despre p {
+            line-height: 1.9;
+            color: #69756b;
+        }
+
+
+        #facilitati {
+            padding: 75px 0;
+            background-color: #e8eee5;
+        }
+
+        .facilitate {
+            text-align: center;
+            padding: 30px 20px;
+            background-color: white;
+            height: 100%;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .facilitate:hover {
+            transform: translateY(-7px);
+        }
+
+        .facilitate h3 {
+            color: #244b38;
+            font-family: Georgia, serif;
+            margin: 15px 0;
+        }
+
+        .simbol {
+            font-size: 38px;
+            color: #b48b4e;
+        }
+
+
+        #cazare {
+            padding: 90px 0;
+        }
+
+        .camera {
+            background-color: white;
+            height: 100%;
+            box-shadow: 0 4px 15px #00000012;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .camera img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+        }
+
+        .camera-text {
+            padding: 22px;
+        }
+
+        .camera h3 {
+            color: #244b38;
+            font-family: Georgia, serif;
+        }
+
+        .camera p {
+            color: #777;
+            line-height: 1.7;
+        }
+
+        .pret {
+            color: #a77c3e;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+
+        #wellness {
+            padding: 90px 0;
+            background-color: #244b38;
+            color: white;
+        }
+
+        .poza-wellness {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .text-wellness {
+            padding: 20px;
+        }
+
+        .text-wellness h2 {
+            font-family: Georgia, serif;
+            font-size: 38px;
+            color: #e6c58c;
+            margin-bottom: 20px;
+        }
+
+        .text-wellness p {
+            line-height: 1.9;
+        }
+
+
+        #servicii {
+            padding: 85px 0;
+        }
+
+        .serviciu {
+            text-align: center;
+            padding: 25px;
+            background-color: white;
+            border-bottom: 3px solid #c9a66b;
+            height: 100%;
+        }
+
+        .serviciu h3 {
+            color: #244b38;
+            font-family: Georgia, serif;
+            margin: 15px 0;
+        }
+
+        .serviciu p {
+            color: #777;
+        }
+
+
+        #contact {
+            background-color: #e8eee5;
+            padding: 65px 0;
+            text-align: center;
+        }
+
+        #contact h2 {
+            color: #244b38;
+            font-family: Georgia, serif;
+            margin-bottom: 20px;
+        }
+
+        footer {
+            background-color: #193628;
+            color: white;
+            text-align: center;
+            padding: 30px 10px;
+        }
+
+        footer p {
+            margin: 5px;
+        }
+
+       @media (max-width: 992px) {
+    nav {
+        padding: 15px 3%;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    nav a {
+        margin: 6px 8px;
+    }
+
+    .carousel-img {
+        height: 450px;
+    }
+
+    .carousel-caption h1 {
+        font-size: 36px;
+    }
+
+    .titlu h2,
+    .text-despre h2 {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 576px) {
+  nav {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+nav .logo-link {
+    justify-content: center;
+    font-size: 19px;
+}
+
+nav .logo {
+    width: 42px;
+    height: 42px;
+}
+
+nav div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 10px;
+}
+
+nav div a {
+    font-size: 14px;
+    margin: 4px;
+    padding: 5px;
+}
+
+    .carousel-img {
+        height: 350px;
+    }
+
+    .carousel-caption {
+        left: 8%;
+        right: 8%;
+    }
+
+    .carousel-caption h1 {
+        font-size: 25px;
+    }
+
+    .carousel-caption p {
+        font-size: 13px;
+    }
+
+    .carousel-caption .buton {
+        padding: 9px 14px;
+        font-size: 13px;
+    }
+
+    .titlu {
+        margin-bottom: 25px;
+    }
+
+    .titlu h2,
+    .text-despre h2,
+    .text-wellness h2 {
+        font-size: 26px;
+    }
+
+    #despre,
+    #cazare,
+    #servicii {
+        padding: 50px 0;
+    }
+
+    #wellness {
+        padding: 50px 0;
+    }
+
+    .poza-despre,
+    .poza-wellness {
+        height: 260px;
+    }
+
+    .text-despre,
+    .text-wellness {
+        padding: 15px;
+    }
+
+    #contact {
+        padding: 45px 10px;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+
+    <nav>
+          <a href="#acasa" class="logo-link">
+        <img src="imaginii/home (1).png" alt="Logo Pensiunea Serenity" class="logo">
+          <span>Pensiunea Serenity</span>
+    </a>
+
+        <div>
+            <a href="#acasa">Acasă</a>
+            <a href="#despre">Despre noi</a>
+            <a href="#cazare">Cazare</a>
+            <a href="#wellness">Wellness</a>
+            <a href="#servicii">Servicii</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+
+    <div id="acasa" class="carousel slide carousel-fade"
+        data-bs-ride="carousel">
+
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#acasa" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#acasa" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#acasa" data-bs-slide-to="2"></button>
+            <button type="button" data-bs-target="#acasa" data-bs-slide-to="3"></button>
+            <button type="button" data-bs-target="#acasa" data-bs-slide-to="4"></button>
+        </div>
+
+        <div class="carousel-inner">
+
+            <div class="carousel-item active">
+                <img class="d-block carousel-img"
+                    src="imaginii/pensiunea-caprioara-1.jpg"
+                    alt="Pensiunea Serenity">
+                <div class="carousel-caption">
+                    <h1>Bine ai venit la Serenity!</h1>
+                    <p>Un loc special unde natura, liniștea și confortul se întâlnesc.</p>
+                    <a href="#despre" class="buton">Descoperă pensiunea</a>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <img class="d-block carousel-img"
+                    src="imaginii/cameră.jpg"
+                    alt="Cameră de cazare">
+                <div class="carousel-caption">
+                    <h1>Confort la fiecare pas</h1>
+                    <p>Camere primitoare pentru o vacanță relaxantă.</p>
+                    <a href="#cazare" class="buton">Vezi camerele</a>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <img class="d-block carousel-img"
+                    src="imaginii/pool5.jpg"
+                    alt="Piscină">
+                <div class="carousel-caption">
+                    <h1>Momente de relaxare</h1>
+                    <p>Bucură-te de experiențele Wellness & Spa.</p>
+                    <a href="#wellness" class="buton">Descoperă Spa</a>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <img class="d-block carousel-img"
+                    src="imaginii/mic dejun.jpg"
+                    alt="Mic dejun">
+                <div class="carousel-caption">
+                    <h1>Dimineți delicioase</h1>
+                    <p>Începe ziua cu preparate gustoase și voie bună.</p>
+                    <a href="#servicii" class="buton">Serviciile noastre</a>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <img class="d-block carousel-img"
+                    src="imaginii/sauna.jpg"
+                    alt="Saună">
+                <div class="carousel-caption">
+                    <h1>Răsfăț pentru trup și suflet</h1>
+                    <p>Lasă grijile deoparte și bucură-te de liniște.</p>
+                    <a href="#wellness" class="buton">Află mai multe</a>
+                </div>
+            </div>
+
+        </div>
+
+        <button class="carousel-control-prev" type="button"
+            data-bs-target="#acasa" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+            <span class="visually-hidden">Anterior</span>
+        </button>
+
+        <button class="carousel-control-next" type="button"
+            data-bs-target="#acasa" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+            <span class="visually-hidden">Următor</span>
+        </button>
+
+    </div>
+
+
+    <section id="despre">
+        <div class="container">
+            <div class="row align-items-center g-4">
+
+                <div class="col-md-6">
+                    <div class="text-despre">
+                        <p class="text-uppercase text-secondary">Povestea noastră</p>
+                        <h2>Un refugiu departe de agitația zilnică</h2>
+
+                        <p>
+                            Pensiunea Serenity este locul potrivit pentru
+                            persoanele care își doresc câteva zile de liniște,
+                            relaxare și confort.
+                        </p>
+
+                        <p>
+                            Aici poți descoperi frumusețea naturii, te poți
+                            bucura de ospitalitate și poți petrece momente
+                            frumoase alături de familie și prieteni.
+                        </p>
+
+                        <a href="#servicii" class="buton">Află mai multe</a>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <img src="imaginii/pensiunea-caprioara-1.jpg"
+                        class="poza-despre"
+                        alt="Pensiune în natură">
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="facilitati">
+        <div class="container">
+
+            <div class="titlu">
+                <h2>De ce să ne alegi?</h2>
+                <p>Totul este pregătit pentru o experiență plăcută.</p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <div class="facilitate">
+                        <div class="simbol">♧</div>
+                        <h3>Cadru natural</h3>
+                        <p>Un mediu liniștit, ideal pentru relaxare și odihnă.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="facilitate">
+                        <div class="simbol">⌂</div>
+                        <h3>Cazare confortabilă</h3>
+                        <p>Camere amenajate pentru un sejur cât mai plăcut.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="facilitate">
+                        <div class="simbol">♡</div>
+                        <h3>Relaxare și răsfăț</h3>
+                        <p>Servicii dedicate stării de bine și confortului tău.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="cazare">
+        <div class="container">
+
+            <div class="titlu">
+                <h2>Camerele noastre</h2>
+                <p>Alege spațiul potrivit pentru vacanța ta.</p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <div class="camera">
+                        <img src="imaginii/bedroom10.jpg" alt="Cameră dublă">
+                        <div class="camera-text">
+                            <h3>Cameră dublă</h3>
+                            <p>O cameră primitoare, ideală pentru două persoane.</p>
+                            <div class="pret">300 lei / noapte</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="camera">
+                        <img src="imaginii/cameră.jpg" alt="Suită">
+                        <div class="camera-text">
+                            <h3>Suită Deluxe</h3>
+                            <p>Mai mult spațiu și confort pentru un sejur special.</p>
+                            <div class="pret">450 lei / noapte</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="camera">
+                        <img src="imaginii/camera-lux-3.jpg" alt="Apartament">
+                        <div class="camera-text">
+                            <h3>Apartament Family</h3>
+                            <p>Potrivit pentru familii și grupuri mici.</p>
+                            <div class="pret">550 lei / noapte</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="wellness">
+        <div class="container">
+            <div class="row align-items-center g-4">
+
+                <div class="col-md-6">
+                    <img src="imaginii/pool5.jpg"
+                        class="poza-wellness"
+                        alt="Piscina pensiunii">
+                </div>
+
+                <div class="col-md-6">
+                    <div class="text-wellness">
+                        <h2>Wellness & Spa</h2>
+
+                        <p>
+                            O vacanță reușită înseamnă și timp pentru tine.
+                            Descoperă spațiul nostru de relaxare și bucură-te
+                            de momente de răsfăț.
+                        </p>
+
+                        <p>
+                            Piscina, sauna și facilitățile de wellness
+                            completează experiența unui sejur liniștit.
+                        </p>
+
+                        <a href="#contact" class="buton">Află detalii</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="servicii">
+        <div class="container">
+
+            <div class="titlu">
+                <h2>Serviciile pensiunii</h2>
+                <p>Facilități pentru confortul oaspeților noștri.</p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-3">
+                    <div class="serviciu">
+                        <h3>Mic dejun</h3>
+                        <p>Un început de zi plin de energie.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="serviciu">
+                        <h3>Piscină</h3>
+                        <p>Momente plăcute de relaxare în apă.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="serviciu">
+                        <h3>Saună</h3>
+                        <p>O experiență pentru relaxarea corpului.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="serviciu">
+                        <h3>Wi-Fi</h3>
+                        <p>Conectivitate pe durata sejurului.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+
+            <h2>Te așteptăm la Pensiunea Serenity!</h2>
+
+            <p>
+                Pentru informații și rezervări ne poți contacta.
+            </p>
+
+            <p><strong>Telefon:</strong> 0745 123 456</p>
+            <p><strong>Email:</strong> contact@pensiuneaserenity.ro</p>
+            <p><strong>Locație:</strong> Brașov, România</p>
+
+            <a href="mailto:contact@pensiuneaserenity.ro"
+                class="buton">Trimite un email</a>
+
+        </div>
+    </section>
+
+    <footer>
+        <p><strong>Pensiunea Serenity</strong></p>
+        <p>Relaxare • Natură • Wellness</p>
+        <p>© 2026 Toate drepturile rezervate.</p>
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
